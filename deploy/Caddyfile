@@ -1,0 +1,5 @@
+{$DOMAIN} {
+	# automatic HTTPS (Let's Encrypt); WebSockets are proxied out of the box
+	encode zstd gzip
+	reverse_proxy app:3001
+}

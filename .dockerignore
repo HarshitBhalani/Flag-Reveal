@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.env
+*.log
+**/*.log
+Dockerfile
+.dockerignore
+data
+**/data
+*.db

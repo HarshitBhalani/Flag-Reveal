@@ -1,0 +1,4 @@
+# keep LF everywhere so the Docker/Linux build sees the same files as Windows
+* text=auto eol=lf
+*.woff2 binary
+*.png binary

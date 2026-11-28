@@ -1,0 +1,44 @@
+{
+  "name": "@flag/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --enable-source-maps dist/index.js",
+    "check-flags": "tsx src/scripts/checkFlags.ts",
+    "check-guess": "tsx src/scripts/guessCheck.ts",
+    "e2e": "tsx src/scripts/e2e.ts",
+    "e2e-multi": "tsx src/scripts/e2eMulti.ts",
+    "e2e-security": "tsx src/scripts/e2eSecurity.ts",
+    "e2e-daily": "tsx src/scripts/e2eDaily.ts",
+    "check-moderation": "tsx src/scripts/moderationCheck.ts",
+    "check-spam": "tsx src/scripts/spamCheck.ts",
+    "load-test": "tsx src/scripts/loadTest.ts",
+    "audit-leaks": "tsx src/scripts/leakAudit.ts",
+    "check-keepalive": "tsx src/scripts/keepAliveCheck.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "start:ts": "cross-env NODE_ENV=production tsx src/index.ts"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "express": "^5.3.0",
+    "flag-icons": "^7.6.0",
+    "helmet": "^8.3.0",
+    "sharp": "^0.35.5",
+    "socket.io": "^4.8.4",
+    "tsx": "^4.23.15",
+    "world-countries": "^5.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

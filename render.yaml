@@ -1,0 +1,27 @@
+# Render Blueprint: New → Blueprint → pick this repo. Render reads everything from here.
+services:
+  - type: web
+    name: flag-reveal
+    runtime: docker
+    plan: free
+    region: singapore # closest Render region to India
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # generated once by Render and kept across deploys (signs sessions + picks the daily flags)
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      # free plan sleeps after 15 min idle; the server pings its own public URL every 10 min,
+      # but only during the day: 8 AM to midnight India time. At night it may sleep (saves free hours);
+      # the first visitor, or a morning ping from cron-job.org, wakes it again.
+      - key: KEEP_ALIVE
+        value: "1"
+      - key: KEEP_ALIVE_MINUTES
+        value: "10"
+      - key: KEEP_ALIVE_HOURS
+        value: "08-24"
+      - key: KEEP_ALIVE_TZ
+        value: Asia/Kolkata

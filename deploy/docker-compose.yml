@@ -1,0 +1,36 @@
+# One-command deploy on any VPS (Oracle Cloud Always Free, Google Cloud e2-micro, Hetzner, ...).
+#   cp .env.example .env   # fill in DOMAIN, SESSION_SECRET
+#   docker compose up -d --build
+# Caddy gets a free HTTPS certificate for DOMAIN automatically (ports 80 + 443 must be open).
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+      DATA_DIR: /app/data
+    volumes:
+      - flagdata:/app/data # daily leaderboard survives restarts and redeploys
+    expose:
+      - "3001"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - app
+
+volumes:
+  flagdata:
+  caddydata:
+  caddyconfig:

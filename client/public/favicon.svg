@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="9" y="6" width="6" height="54" rx="3" fill="#e9d8a6" stroke="#1d1838" stroke-width="4"/>
+  <circle cx="12" cy="6" r="5" fill="#ffd43b" stroke="#1d1838" stroke-width="4"/>
+  <path d="M15 12 H56 L49 24 L56 36 H15 Z" fill="#2a2450" stroke="#1d1838" stroke-width="4" stroke-linejoin="round"/>
+  <clipPath id="peek"><circle cx="33" cy="24" r="9"/></clipPath>
+  <g clip-path="url(#peek)">
+    <rect x="15" y="12" width="41" height="9" fill="#ff9933"/>
+    <rect x="15" y="21" width="41" height="6" fill="#ffffff"/>
+    <rect x="15" y="27" width="41" height="9" fill="#138808"/>
+    <circle cx="33" cy="24" r="2.4" fill="none" stroke="#000080" stroke-width="0.9"/>
+  </g>
+  <circle cx="33" cy="24" r="9" fill="none" stroke="#ffd43b" stroke-width="3"/>
+</svg>
