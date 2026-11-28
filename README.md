@@ -2,6 +2,8 @@
 
 **The flag is hidden in the dark. Peek through it one small circle at a time, then guess the country before anyone else.**
 
+### ▶ Play now: **[flag-reveal.onrender.com](https://flag-reveal.onrender.com/)**
+
 Flag Reveal is a free browser game for one player or a group of friends. There's nothing to download and no account to make. Open the link, pick a name and play, on a phone or a computer.
 
 ---
