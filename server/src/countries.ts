@@ -105,7 +105,7 @@ export const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ code: c.code, name: c.nam
 );
 export const COUNTRY_BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
-// Flags most people recognise. "Easy" = these, "Hard" = everything else in the pool.
+// Levels. Easy = flags most people recognise, Medium = known-ish countries, Hard = everything else.
 const WELL_KNOWN = new Set(
   (
     'us gb ca mx br ar cl co pe ve cu jm fr de it es pt nl be ch at se no dk fi ie is pl gr tr ru ua cz hu hr ' +
@@ -113,15 +113,29 @@ const WELL_KNOWN = new Set(
     'eg za ng ke ma et gh dz tn au nz'
   ).split(' '),
 );
+const MEDIUM = new Set(
+  (
+    'ro bg rs si sk ee lv lt by ba al mk me lu mt cy md ' +
+    'kz uz mn kh la mm kw om bh jo lb sy ye ge am az bt mv ' +
+    'sn ci cm ug tz zw zm rw sd ly so ' +
+    'bo py uy ec cr pa do ht tt bs fj pg'
+  ).split(' '),
+);
+
+export const levelOf = (code: string): 'easy' | 'medium' | 'hard' =>
+  WELL_KNOWN.has(code) ? 'easy' : MEDIUM.has(code) ? 'medium' : 'hard';
 
 export function filterCountries(pool: Pool, region: Region, difficulty: Difficulty = 'mixed'): Country[] {
   return COUNTRIES.filter(
     (c) =>
       (pool === 'all' || c.sovereign) &&
       (region === 'all' || c.region === region) &&
-      (difficulty === 'mixed' || (difficulty === 'easy') === WELL_KNOWN.has(c.code)),
+      (difficulty === 'mixed' || levelOf(c.code) === difficulty),
   );
 }
+
+/** Daily challenge picks its 3 harder flags from medium + hard (unchanged from before levels existed). */
+export const notWellKnown = (list: Country[]) => list.filter((c) => !WELL_KNOWN.has(c.code));
 
 export function filterForSettings(s: { pool: Pool; region: Region; difficulty: Difficulty }): Country[] {
   const list = filterCountries(s.pool, s.region, s.difficulty);
@@ -129,6 +143,7 @@ export function filterForSettings(s: { pool: Pool; region: Region; difficulty: D
   return list.length ? list : filterCountries(s.pool, s.region);
 }
 
-if (WELL_KNOWN.size !== [...WELL_KNOWN].filter((c) => COUNTRIES.some((x) => x.code === c)).length) {
-  console.warn('[countries] WELL_KNOWN contains unknown codes');
+for (const [name, set] of [['WELL_KNOWN', WELL_KNOWN], ['MEDIUM', MEDIUM]] as const) {
+  const bad = [...set].filter((c) => !COUNTRY_BY_CODE.get(c)?.sovereign);
+  if (bad.length) console.warn(`[countries] ${name} contains unknown/non-sovereign codes: ${bad.join(' ')}`);
 }

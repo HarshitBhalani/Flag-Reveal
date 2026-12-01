@@ -303,11 +303,11 @@ b { font-weight: 900; }
 .rank.r1 { color: #d99a00; }
 .p-avatar { position: relative; flex: none; display: block; }
 .host-crown { position: absolute; top: -1px; left: 1px; color: var(--sun); transform: rotate(-18deg); filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(1px 1px 0 var(--ink)) drop-shadow(-1px -1px 0 var(--ink)); }
-.p-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.p-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1; gap: 1px; }
 .p-name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .p-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 900; min-width: 0; }
 .you { flex: none; font-size: 11px; background: var(--ink); color: #fff; padding: 1px 6px; border-radius: 6px; }
-.p-score { font-size: 13px; color: var(--ink-soft); }
+.p-score { font-size: 13px; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .p-check { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--go); color: #fff; border: 2px solid var(--ink); }
 .kick { border: 2px solid transparent; background: transparent; cursor: pointer; border-radius: 8px; width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-soft); }
 .kick:hover { border-color: var(--ink); background: var(--red); color: #fff; }

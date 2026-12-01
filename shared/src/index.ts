@@ -10,7 +10,7 @@ export type Region = (typeof REGIONS)[number];
 export const POOLS = ['countries', 'all'] as const;
 export type Pool = (typeof POOLS)[number];
 
-export const DIFFICULTIES = ['mixed', 'easy', 'hard'] as const;
+export const DIFFICULTIES = ['easy', 'medium', 'hard', 'mixed'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
 export interface GameSettings {
@@ -37,7 +37,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   radius: 30,
   pool: 'countries',
   region: 'all',
-  difficulty: 'mixed',
+  difficulty: 'easy',
 };
 
 export const NAME_MAX = 16;

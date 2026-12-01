@@ -97,7 +97,7 @@ await sleep(200);
 const easyCount = B.state!.flagCount;
 A.s.emit('room:settings', { difficulty: 'hard' });
 await sleep(200);
-check(easyCount === 68 && B.state!.flagCount === 129, `difficulty filter: easy ${easyCount}, hard ${B.state!.flagCount}`);
+check(easyCount === 68 && B.state!.flagCount === 71, `difficulty filter: easy ${easyCount}, hard ${B.state!.flagCount}`);
 A.s.emit('room:settings', { difficulty: 'nightmare' } as never);
 await sleep(200);
 check(B.state!.settings.difficulty === 'hard', 'invalid difficulty rejected');

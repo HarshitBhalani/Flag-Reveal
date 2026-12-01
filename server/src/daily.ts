@@ -1,5 +1,5 @@
 import type { DailyBoard, DailyEntry } from '@flag/shared';
-import { filterCountries, type Country } from './countries.js';
+import { filterCountries, notWellKnown, type Country } from './countries.js';
 import { dailyCount, dailyRank, dailyRow, dailyTop } from './db.js';
 import { deriveKey } from './identity.js';
 
@@ -47,7 +47,7 @@ export function dailyPlan(day = dayKey()): DailyPlan {
     while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
     return out;
   };
-  const countries = [...pick(filterCountries('countries', 'all', 'easy'), 2), ...pick(filterCountries('countries', 'all', 'hard'), 3)];
+  const countries = [...pick(filterCountries('countries', 'all', 'easy'), 2), ...pick(notWellKnown(filterCountries('countries', 'all')), 3)];
   const plan: DailyPlan = {
     day,
     countries,

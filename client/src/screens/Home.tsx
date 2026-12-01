@@ -162,7 +162,6 @@ export function Home({ connected, onError }: { connected: boolean; onError: (m: 
                 Join
               </button>
             </div>
-            {!valid && (name.length > 0 || nudge) && <div className="hint-line warn">Pick a name first (2+ characters)</div>}
           </div>
         </div>
 

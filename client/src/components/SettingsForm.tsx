@@ -1,9 +1,10 @@
 import { DIFFICULTIES, REGIONS, type Difficulty, type GameSettings, type Pool, type Region } from '@flag/shared';
 
 const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  mixed: 'Mixed',
-  easy: 'Easy (well-known)',
-  hard: 'Hard (obscure)',
+  easy: 'Easy (popular flags)',
+  medium: 'Medium',
+  hard: 'Hard (rare flags)',
+  mixed: 'All levels',
 };
 
 const POOL_LABEL: Record<Pool, string> = {

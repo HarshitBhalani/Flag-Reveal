@@ -351,6 +351,11 @@ export class Room {
     this.cancelAutoStart();
     this.round = 0;
     this.used.clear();
+    // no flag may repeat within a game: never play more rounds than the chosen level/region has flags
+    if (!this.daily) {
+      const available = filterForSettings(this.settings).length;
+      if (this.settings.rounds > available) this.settings = { ...this.settings, rounds: available };
+    }
     for (const p of this.players.values()) {
       p.score = 0;
       p.correct = 0;
